@@ -20,6 +20,7 @@ Default_State = InventoryState("", "", [], [])
 
 @route
 def index(state: InventoryState) -> Page:
+    """Create a home page with the users info, number of calculations, and also buttons for using the calculator."""
     return Page(state, [
         Header("Welcome, " + state.name),
         Paragraph("Current Active Solution: " + state.current_solution),
@@ -27,12 +28,13 @@ def index(state: InventoryState) -> Page:
         Paragraph("Choose an Action:"),
         Button("Inventory", inventory),
         Button("New Solution", add_solution_input),
-        Button("Update Username", profile),
+        Button("Update name", profile),
         Button("Dilution Calculator", calc_input),
         Button("About", about) ])
 
 @route
 def inventory(state: InventoryState) -> Page:
+    """Shows the list of stored lab solutions and calculation history."""
     item_display = []
     for sol in state.solutions:
         if sol.hazardous:
@@ -42,13 +44,17 @@ def inventory(state: InventoryState) -> Page:
     return Page(state, [
         Header("Current Inventory"),
         BulletedList(item_display),
+        Header("Calculation History"),
+        BulletedList(state.calc_hist),
         Button("Home", index) ])
                              
                              
 @route
 def add_solution_input(state: InventoryState) -> Page:
+    """Create areas to add a solution name and volume in mL."""
     return Page(state, [
         Header("Add Solution to Inventory"),
+        Paragraph("Enter solution name and volume (mL):"),
         TextBox("new_sol_name"),
         TextBox("new_sol_vol"),
         Button("Save Solution", save_new_solution),
@@ -56,6 +62,7 @@ def add_solution_input(state: InventoryState) -> Page:
 
 @route
 def save_new_solution(state: InventoryState, new_sol_name: str, new_sol_vol: str) -> Page:
+    """Save the newly created solution and display it in the lab's inventory."""
     if new_sol_name != "":
         if new_sol_vol != "":
             vol = float(new_sol_vol)
@@ -69,6 +76,7 @@ def save_new_solution(state: InventoryState, new_sol_name: str, new_sol_vol: str
 
 @route
 def profile(state: InventoryState) -> Page:
+    """Create the page to update the users name."""
     return Page(state, [
         Header("Update Profile"),
         TextBox("new_name"),
@@ -77,6 +85,7 @@ def profile(state: InventoryState) -> Page:
 
 @route
 def save_profile(state: InventoryState, new_name: str) -> Page:
+    """Update the users name and return to home page."""
     if new_name != "":
         state.name = new_name
         
@@ -84,9 +93,10 @@ def save_profile(state: InventoryState, new_name: str) -> Page:
 
 @route
 def calc_input(state: InventoryState) -> Page:
+    """Create inputs for C1 (M), C2 (M), and V2 (mL) to find the dilution volume."""
     return Page(state, [
         Header("Solution Dilution Calculator"),
-        Paragraph("Enter your values:"),
+        Paragraph("Enter your values - C1 (M), C2 (M), V2 (mL):"),
         TextBox("c1"),
         TextBox("c2"),
         TextBox("v2"),
@@ -95,6 +105,7 @@ def calc_input(state: InventoryState) -> Page:
 
 @route
 def calc_result(state: InventoryState, c1: str, c2: str, v2: str) -> Page:
+    """Make sure the inputs are valid, calculate V1 (mL), and save the result to history."""
     message = "Calculation complete."
     
     if c1 == "":
@@ -137,6 +148,7 @@ def calc_result(state: InventoryState, c1: str, c2: str, v2: str) -> Page:
 
 @route
 def about(state: InventoryState) -> Page:
+    """Show info on how to use the app."""
     return Page(state, [
         Header("About This App"),
         Paragraph("This app can log lab inventory and track/calculate dilutions."),
@@ -163,10 +175,11 @@ set_site_information(
     description="A web app for tracking chemistry lab solutions and calculating dilutions.",
     sources=[],
     planning=["design.docx", "problem.docx"],
-    links=["https://github.com/amb-d/Lab-Inventory--Dilution-Calculator"]
+    links=["https://amb-d.github.io/Lab-Inventory--Dilution-Calculator/"]
     )
 hide_debug_information()
 set_website_framed(False)
 
+set_website_style("sakura")
 start_server(Default_State)
 
