@@ -34,7 +34,7 @@ def index(state: InventoryState) -> Page:
 @route
 def inventory(state: InventoryState) -> Page:
     """Shows the list of stored lab solutions and calculation history."""
-    item_display = []
+    item_display: list[str] = []
     for sol in state.solutions:
         if sol.hazardous:
             item_display.append(sol.name + " - " + str(sol.volume) + "mL [SOLUTION IS DANGEROUS: PROCEED WITH CAUTION]")
